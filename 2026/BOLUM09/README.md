@@ -1,3 +1,16 @@
-# Bölüm 09 Çalışma Alanı
+# Bölüm 09: Malware ve Sosyal Mühendislik Saldırıları
 
-Bu klasör, Bölüm 09 kapsamında yapılacak rapor, sunum, uygulama ve sınav çalışmalarını içerir.
+## Dosyalar
+
+| İçerik | Dosya |
+| :--- | :--- |
+| Rapor | [BOLUM09_Rapor.docx](./BOLUM09_Rapor.docx) |
+| Sunum | [BOLUM09_Sunum.pptx](./BOLUM09_Sunum.pptx) |
+| Uygulama Raporu | [BOLUM09_Uygulama_Rapor.docx](./BOLUM09_Uygulama_Rapor.docx) |
+| Uygulama | [Uygulama-09](./Uygulama-09/) |
+| Sınav | Henüz eklenmedi |
+
+## Sorumlu Öğrenci(ler)
+
+- Yusuf Mücahit Çil
+- Kerem Bayazıt

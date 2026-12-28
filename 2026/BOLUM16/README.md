@@ -1,3 +1,16 @@
-# Bölüm 16 Çalışma Alanı
+# Bölüm 16: Güvenlik Politikaları ve Incident Response
 
-Bu klasör, Bölüm 16 kapsamında yapılacak rapor, sunum, uygulama ve sınav çalışmalarını içerir.
+## Dosyalar
+
+| İçerik | Dosya |
+| :--- | :--- |
+| Rapor | [BOLUM16_Rapor.docx](./BOLUM16_Rapor.docx) |
+| Sunum | [BOLUM16_Sunum.html](./BOLUM16_Sunum.html) |
+| Uygulama Raporu | [BOLUM16_Uygulama_Rapor.docx](./BOLUM16_Uygulama_Rapor.docx) |
+| Uygulama | [Uygulama-16](./Uygulama-16/) |
+| Sınav | Henüz eklenmedi |
+
+## Sorumlu Öğrenci(ler)
+
+- Eylül Çekemci
+- Kiraz Şevval Çağlar

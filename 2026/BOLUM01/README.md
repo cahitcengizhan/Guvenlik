@@ -1,3 +1,15 @@
-# Bölüm 01 Çalışma Alanı
+# Bölüm 01: Güvenliğin Temelleri ve Güvenlik Kontrolleri
 
-Bu klasör, Bölüm 01 kapsamında yapılacak rapor, sunum, uygulama ve sınav çalışmalarını içerir.
+## Dosyalar
+
+| İçerik | Dosya |
+| :--- | :--- |
+| Rapor | [BOLUM01_Rapor.docx](./BOLUM01_Rapor.docx) |
+| Sunum | [BOLUM01_Sunum.pptx](./BOLUM01_Sunum.pptx) |
+| Uygulama Raporu | [BOLUM01_Uygulama_Rapor.docx](./BOLUM01_Uygulama_Rapor.docx) |
+| Uygulama | [Uygulama-01](./Uygulama-01/) |
+| Sınav | Henüz eklenmedi |
+
+## Sorumlu Öğrenci(ler)
+
+_Öğrenci Adı_
