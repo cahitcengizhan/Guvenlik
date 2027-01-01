@@ -5,7 +5,7 @@
 | İçerik | Dosya |
 | :--- | :--- |
 | Rapor | [BOLUM10_Rapor.docx](./BOLUM10_Rapor.docx) |
-| Sunum | Henüz eklenmedi |
+| Sunum | [BOLUM10_Sunum.html](./BOLUM10_Sunum.html) · [Canlı site](https://sibersaldiriteknikleri.pages.dev) |
 | Uygulama Raporu | [BOLUM10_Uygulama_Rapor.docx](./BOLUM10_Uygulama_Rapor.docx) |
 | Uygulama | [Uygulama-10](./Uygulama-10/) |
 | Uygulama Kurulumu | [BOLUM10_Uygulama_Kurulum.docx](./BOLUM10_Uygulama_Kurulum.docx) |

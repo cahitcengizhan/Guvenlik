@@ -1,0 +1,80 @@
+/* Düzen: projeksiyon öncelikli 16:9 sahne; üst bar 48px, alt bar 56px. Sahne içi ölçü birimi --u = sahne yüksekliğinin %1'i.
+   Varsayılan tema açık; koyu tema T ile açılır ve hatırlanır (data-theme="dark"). */
+:root {
+  --navy: #13203A;
+  --atk: #C2412D;
+  --def: #1D7A55;
+  --con: #2756C5;
+  --warn: #9A5B00;
+  --atk-bg: #FDF2EF; /* atk üstünde 4,68:1 (WCAG AA) */
+  --def-bg: #DFF1E8;
+  --con-bg: #E4EBFA;
+  --bg: #EEF1F6;
+  --surface: #FFFFFF;
+  --surface-2: #F4F6FA;
+  --fg: #13203A;
+  --muted: #4A5670;
+  --line: #CBD3E1;
+  --grid: rgba(19, 32, 58, .055);
+  --shadow: 0 1px 2px rgba(19, 32, 58, .06), 0 12px 32px rgba(19, 32, 58, .10);
+  --scrim: rgba(13, 22, 40, .55);
+  /* Bölüm renkleri: 10.1 · 10.2 · 10.3 */
+  --p1: #2756C5;
+  --p2: #6A4BB5;
+  --p3: #A2561A;
+  --part: var(--con);
+  /* Sahne (SVG) renkleri ve hap renkleri (beyaz yazıyla iki temada da okunur) */
+  --s-ink: #13203A;
+  --s-fill: #FFFFFF;
+  --s-fill2: #EEF2F8;
+  --s-line: #5B6884;
+  --s-mute: #56627C;
+  --s-board: #DDE4F0;
+  --pill-atk: #B23A28;
+  --pill-def: #1A6E4C;
+  --pill-con: #2756C5;
+  --pill-mute: #4A5670;
+  --pill-warn: #8A5200;
+  --spot: rgba(13, 22, 40, .26);
+
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --bar-top: 48px;
+  --bar-bot: 56px;
+  --r: 10px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --atk: #EE7A62;
+  --def: #45BD8C;
+  --con: #7FA2F2;
+  --warn: #E9A84C;
+  --atk-bg: #3A1F22;
+  --def-bg: #12352A;
+  --con-bg: #1A2A4C;
+  --bg: #0B1324;
+  --surface: #131E34;
+  --surface-2: #1A2741;
+  --fg: #E8EDF6;
+  --muted: #A6B1C6;
+  --line: #2D3C5A;
+  --grid: rgba(232, 237, 246, .045);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+  --scrim: rgba(3, 7, 16, .7);
+  --p1: #7FA2F2;
+  --p2: #AE95EE;
+  --p3: #E2A061;
+  --s-ink: #E8EDF6;
+  --s-fill: #172440;
+  --s-fill2: #1F2E4E;
+  --s-line: #8D9BB8;
+  --s-mute: #A6B1C6;
+  --s-board: #0E1830;
+  --spot: rgba(0, 0, 0, .38);
+  color-scheme: dark;
+}
+.part-1, [data-part="1"] { --part: var(--p1); }
+.part-2, [data-part="2"] { --part: var(--p2); }
+.part-3, [data-part="3"] { --part: var(--p3); }

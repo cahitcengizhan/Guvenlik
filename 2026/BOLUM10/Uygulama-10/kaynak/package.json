@@ -1,0 +1,37 @@
+{
+  "name": "bt3051-siber-simulator-v3",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BT3051 · 10. Siber Saldırılar ve Saldırı Teknikleri dersi (v3)",
+  "scripts": {
+    "dev": "node scripts/build.mjs --dev",
+    "build": "node scripts/build.mjs",
+    "check:text": "node scripts/check-text.mjs",
+    "check:terms": "node scripts/check-terms.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:scenes": "node scripts/scene-test.mjs",
+    "test:labs": "node scripts/lab-test.mjs",
+    "test:perf": "node scripts/perf-test.mjs",
+    "test:globe": "node scripts/globe-test.mjs",
+    "audit": "node scripts/audit.mjs",
+    "test:anlatim": "node scripts/anlatim-test.mjs",
+    "test:links": "node scripts/link-test.mjs",
+    "test:photos": "node scripts/photo-test.mjs",
+    "test:quiz": "node scripts/quiz-test.mjs",
+    "test:load": "node scripts/load-test.mjs",
+    "check:glossary": "node scripts/check-glossary.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/space-grotesk": "5.3.0",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "jsqr": "1.4.0",
+    "pixi.js": "8.23.0",
+    "puppeteer-core": "25.17.0",
+    "qrcode": "1.5.4",
+    "three": "0.187.0"
+  }
+}

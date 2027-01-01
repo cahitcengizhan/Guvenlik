@@ -1,0 +1,180 @@
+/* Sen dene (V3_3 § 1): sahne kutusu üç katlı — üst satır (Sen dene etiketi, durum etiketi), 16:9 sahne, "Ne oldu?" günlüğü.
+   Üst satır ve günlük sahneyi örtmez; chrome.js'teki fit() sahneyi kalan yüksekliğe göre boyutlar. */
+.stagewrap[data-mode="lab"] .stage { aspect-ratio: auto; }
+.stagewrap[data-mode="lab"] .step.step--lab { position: relative; inset: auto; display: flex; flex-direction: column; gap: 0; padding: 0; }
+.step.step--lab > .scene-host { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; }
+.lab__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-height: calc(var(--su, 6px) * 9); padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.step--lab .lab__badge { font-size: max(12px, calc(var(--su, 6px) * 2.1)); }
+.lab__step { min-height: 36px; padding: 4px 12px; }
+.lab__toast { margin: 0; padding: 3px 10px; border-radius: 999px; background: var(--con-bg); color: var(--con); font-weight: 600; font-size: max(12px, calc(var(--su, 6px) * 2)); }
+.labstatus { margin-left: auto; display: grid; justify-items: end; text-align: right; line-height: 1.2; max-width: 60%; }
+.labstatus__w { font: 700 max(15px, calc(var(--su, 6px) * 3.2))/1.1 var(--f-head); letter-spacing: .03em; color: var(--muted); }
+.labstatus__r { font-size: max(12px, calc(var(--su, 6px) * 2.1)); color: var(--muted); }
+.labstatus.is-ok .labstatus__w { color: var(--atk); }
+.labstatus.is-blocked .labstatus__w { color: var(--def); }
+.labstatus.is-partial .labstatus__w { color: var(--warn); }
+
+/* "Ne oldu?" günlüğü: en yeni satır üstte, eski satırlar soluk. Masaüstünde 3 satır yüksekliği sabittir; sığmayan eski
+   satır kesilmez, kaldırılır (labhud.js). */
+.lablog { list-style: none; margin: 0; padding: 6px 12px; display: grid; align-content: start; gap: 2px;
+  font-size: max(12px, calc(var(--su, 6px) * 2.3)); line-height: 1.32; height: calc(3 * 1.32em + 16px); overflow: hidden;
+  border-top: 1px solid var(--line); background: var(--surface-2); }
+.lablog__row { display: grid; grid-template-columns: 1.3em 1fr; gap: 6px; transition: opacity .3s; }
+.lablog__row.is-old { opacity: .58; }
+.lablog__ic { text-align: center; font-weight: 700; }
+.lablog__row.is-atk .lablog__ic { color: var(--atk); }
+.lablog__row.is-def .lablog__ic, .lablog__row.is-ok .lablog__ic { color: var(--def); }
+.lablog__row.is-info .lablog__ic { color: var(--con); }
+.lablog__n { color: var(--muted); font-weight: 600; }
+
+/* Kontroller: açıklama satırı her zaman görünür; ⓘ ayrıntı kartını açar. */
+.ctlbox { display: grid; gap: 3px; }
+.ctlbox__row { display: flex; align-items: center; gap: 6px; }
+.ctlbox__row > .ctl { flex: 1; min-width: 0; }
+.ctl__i { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--con); font: 700 17px/1 var(--f-body); cursor: pointer; }
+.ctl__i:hover, .ctl__i[aria-describedby] { border-color: var(--con); background: var(--con-bg); }
+.ctl__info { margin: 0; font-size: .9em; color: var(--muted); line-height: 1.3; }
+.ctl__note { margin: 0; font-size: .88em; color: var(--warn); font-weight: 600; }
+.ctl.is-off { opacity: .45; }
+.ctls__adv { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.ctls__adv summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.ctls__adv[open] summary { margin-bottom: 8px; }
+.termpop--card { max-width: min(400px, calc(100vw - 16px)); }
+.infocard { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 4px 0 0; }
+.infocard dt { font-weight: 700; color: var(--muted); }
+.infocard dd { margin: 0; }
+
+/* Görevler: hedef görev etiketi, duruma bağlı ipucu, katlanmış liste, Serbest deney. */
+.task__tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--con-bg); color: var(--con); font-size: .78em; font-weight: 700; }
+.task__lead { display: block; font-size: .88em; color: var(--muted); margin-bottom: 3px; }
+.task__note { grid-column: 2 / -1; margin: 0; font-size: .88em; color: var(--warn); font-weight: 600; }
+.tasks__fold { justify-self: start; font-weight: 700; color: var(--def); }
+.tasks__free { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.tasks__freeh { font-size: 1em; margin: 0; }
+.tasks__opt { font: 500 .8em var(--f-body); color: var(--muted); }
+.chal { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.chal__i { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; }
+.chal__i.is-done { border-style: solid; border-color: var(--def); }
+.chal__ck { position: relative; width: 1.4em; height: 1.4em; }
+.chal__ck .ck { width: 100%; height: 100%; }
+.chal__ck .ck circle { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+.chal__ck .ck path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chal__i.is-done .chal__ck .ck circle { fill: var(--def); stroke: var(--def); }
+.chal__show { grid-column: 2; justify-self: start; }
+.chal__a { grid-column: 2; margin: 0; font-size: .9em; }
+.tasks__tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.tasks__toolsh { font-size: .82em; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* Telefon: sahne kutusu içerik kadar uzar; günlük sahnenin hemen altında, yüksekliği içeriğe göre. */
+@media (max-width: 759px) {
+  .lablog { height: auto; min-height: calc(3 * 1.32em + 16px); }
+  .labstatus { max-width: 100%; }
+}
+
+/* Sahne ekleri (V3_3 § 2): kilit, canlı döngü göstergeleri. */
+.lock-b { fill: var(--def); }
+.lock-s { fill: none; stroke: var(--def); stroke-width: 4; stroke-linecap: round; }
+.sock-t { fill: var(--warn); }
+
+/* Gelen kutusu (Spoofing): kontrol etiketleri, teslim klasörü. Sen dene etiketi artık sahnenin üstünde değil, üst boşluk daraldı. */
+.step--lab .mailapp { padding-top: calc(var(--u) * 1.6); }
+.auth--off { background: var(--surface-2); color: var(--muted); }
+.mail__auths { grid-column: 1 / -1; margin: 0; }
+.mail__folders { margin: 0 0 2px; font-size: .9em; color: var(--muted); }
+.mail__folder { margin-left: auto; padding: 0 8px; border-radius: 999px; font-weight: 700; font-size: .85em; background: var(--def-bg); color: var(--def); }
+.mail__folder.is-spam { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.mail__folder.is-bounced { background: var(--atk-bg); color: var(--atk); }
+.mail__row.is-spam { border-style: dashed; }
+.mail__row.is-bounced { opacity: .62; border-style: dashed; }
+
+/* Dörtten çok seçenekli segment (ör. örnek parola): düğmeler iki sıraya kayar. */
+.segctl--many .seg { flex-wrap: wrap; }
+.segctl--many .seg button { flex: 1 1 40%; border-bottom: 1px solid var(--line); }
+.mine-l { stroke: var(--warn); stroke-width: 4; stroke-linecap: round; }
+.inrow__n.is-over { color: var(--atk); font-weight: 700; }
+
+/* Gerçek olay görselleri (V3_3 § 3.3): yeniden çizilmiş SVG. */
+.ts-line { fill: none; stroke: var(--atk); stroke-width: 4; stroke-linejoin: round; }
+.ts-mark { stroke: var(--def); stroke-width: 3; stroke-dasharray: 6 6; }
+.hl-box { fill: none; stroke: var(--atk); stroke-width: 2.5; }
+.watermark { fill: var(--muted); opacity: .18; }
+.pulse.is-ok { fill: var(--def); }
+.ckcard rect { fill: var(--warn); } .ckcard text { fill: #fff; }
+.stamp { fill: var(--surface); stroke: var(--atk); stroke-width: 3; }
+
+/* Gerçek olay (V3_8 A): tek sayfa. Solda başlık + büyük sayı, “Ne oldu?” anlatımı (en az 20 px) ve kaynaklar; sağda görsel
+   ve altında üç kutu (Kullanılan zayıflık · İşe yarayacak önlem · Bu konuyla bağı). 1280×720 ve üstünde kaydırmasız: anlatım
+   küçülmez, sığmazsa görsel küçülür. Telefonda alt alta. */
+.inc-one { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); align-items: start; gap: calc(var(--u) * 2.6); height: 100%; }
+.inc-one .incident__text { gap: calc(var(--u) * 1); align-content: start; }
+.inc__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px calc(var(--u) * 2.4); }
+.inc__title { font-size: calc(var(--u) * 4.4); line-height: 1.12; }
+.inc-one .incident__stat { font-size: calc(var(--u) * 4.4); }
+.incident__story { margin: 0; font-size: max(20px, calc(var(--u) * 3)); line-height: 1.3; }
+.incident__story .incident__k { display: inline; margin-right: .3em; color: var(--part); }
+.inc__side { display: grid; gap: calc(var(--u) * 1.2); align-content: start; min-height: 0; }
+.inc-one .incident__visual { position: relative; display: block; max-height: calc(var(--u) * 26); aspect-ratio: 4 / 3; margin-inline: auto; width: 100%; }
+.inc-one .incident__visual .mini { width: 100%; height: 100%; max-height: none; }
+.inc-one .incident__visual.is-photo { aspect-ratio: 4 / 3; width: auto; height: calc(var(--u) * 26); max-width: 100%; }
+/* Haritalı görsel (WannaCry, madde 3) yan sütunun boş yerini kullanır: 4:3, en çok 40u; mini 533 × 400 görünümle kutuyu doldurur. */
+.inc-one .incident__visual.is-map { max-height: calc(var(--u) * 40); }
+.ilink { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1); }
+.ibox { padding: calc(var(--u) * 1) calc(var(--u) * 1.6); border-radius: 10px; border: 2px solid var(--line); background: var(--surface-2); }
+.ibox--atk { border-color: var(--atk); background: var(--atk-bg); }
+.ibox--def { border-color: var(--def); background: var(--def-bg); }
+.ibox--con { border-color: var(--con); background: var(--con-bg); }
+.ibox .incident__k { font-size: calc(var(--u) * 1.8); }
+.ibox p { margin: 2px 0 0; font-size: max(13px, calc(var(--u) * 2.15)); line-height: 1.3; font-weight: 500; }
+.isrc { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: calc(var(--u) * 1.9); }
+.isrc .incident__k { margin-right: 4px; }
+.isrc a { color: var(--con); font-weight: 600; text-underline-offset: 3px; }
+/* Fotoğraf: altında yazı yok; Temsilî etiketi sol üstte, ⓘ sağ altta, künye baloncukta (DUZELTME madde 4). */
+.iphoto { position: relative; margin: 0; width: 100%; height: 100%; }
+.iphoto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
+.iphoto__rep { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(19, 32, 58, .78); color: #fff; font: 600 12px/1.4 var(--f-body); letter-spacing: .02em; }
+.iphoto__info { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(19, 32, 58, .55); color: #fff; font-size: 15px; line-height: 26px; cursor: pointer; opacity: .8; }
+.iphoto__info:hover, .iphoto__info:focus-visible { opacity: 1; background: rgba(19, 32, 58, .85); }
+.iphoto__credit { position: absolute; right: 6px; bottom: 38px; z-index: 5; width: max-content; max-width: min(320px, 92%); padding: 6px 10px; border-radius: 8px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); font: 500 12.5px/1.4 var(--f-body); }
+.iphoto__credit a { color: var(--con); text-underline-offset: 2px; }
+/* Haritalı görselde (WannaCry) fotoğraf sağ alt köşede küçük; NHS kutusunun yanında, haritanın altında. */
+.iphoto--inset { position: absolute; right: 0; bottom: 0; width: 34%; height: auto; aspect-ratio: 4 / 3; border: 2px solid var(--surface); border-radius: 10px; box-shadow: var(--shadow); }
+.iphoto--inset .iphoto__rep { left: 4px; top: 4px; font-size: 10px; padding: 1px 5px; }
+.iphoto--inset .iphoto__info { width: 20px; height: 20px; line-height: 20px; font-size: 12px; right: 3px; bottom: 3px; }
+.iphoto--inset .iphoto__credit { right: 0; top: auto; bottom: calc(100% + 4px); max-width: min(420px, calc(100vw - 56px)); }
+@media (max-width: 759px) {
+  .inc-one { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .inc-one .incident__visual, .inc-one .incident__visual.is-photo, .inc-one .incident__visual.is-map { max-height: none; height: auto; width: 100%; }
+}
+/* Zero-Day Sen dene (V3_6 § 3): bölümler, 40 bilgisayar, yayılma çizgileri, Bugün göstergesi, Yaman bayrağı, sonuçlar. */
+.zsec { fill: var(--s-fill2); stroke: var(--s-line); stroke-width: 2; }
+.zsec.is-wall { stroke: var(--def); stroke-width: 7; }
+.zpc__b { fill: var(--s-fill); stroke: var(--s-mute); stroke-width: 2.5; } .zpc__s { fill: var(--s-mute); }
+.zpc.is-patched .zpc__b { stroke: var(--def); stroke-width: 3.5; } .zpc.is-patched .zpc__i { fill: var(--def); }
+.zpc.is-owned .zpc__b { fill: #7b4bc4; stroke: #5b2f9e; } .zpc.is-owned .zpc__i { fill: #fff; }
+.zpc.is-enc .zpc__b { fill: var(--atk); stroke: var(--atk); } .zpc.is-enc .zpc__i { fill: #fff; }
+.zpc.is-edr .zpc__b { stroke: var(--con); stroke-width: 3.5; animation: zedr .6s ease-out 2; } .zpc.is-edr .zpc__i { fill: var(--con); }
+.zpc.has-edr .zpc__i { fill: var(--con); font-size: 11px; }
+@keyframes zedr { 50% { stroke-width: 7; } }
+.zline { stroke: var(--atk); stroke-width: 2; stroke-dasharray: 60; stroke-dashoffset: 60; animation: zline .35s ease-out forwards; }
+.zline.is-jump { stroke-width: 3; stroke-dasharray: 6 5; animation: none; }
+@keyframes zline { to { stroke-dashoffset: 0; } }
+.zspark { fill: none; stroke: var(--warn); stroke-width: 4; animation: zspark .6s ease-out forwards; }
+@keyframes zspark { from { r: 4; opacity: 1; } to { r: 26; opacity: 0; } }
+.zpath { fill: none; stroke: var(--atk); stroke-width: 3; stroke-dasharray: 8 6; }
+.zcloud ellipse { fill: var(--s-fill); stroke: var(--s-line); stroke-width: 2; }
+.ztoday__m { fill: var(--s-ink); }
+.zflag { cursor: ew-resize; } .zflag__p { stroke: var(--def); stroke-width: 3; } .zflag__f { fill: var(--def); }
+.zflag.is-late .zflag__p { stroke-dasharray: 4 4; } .zflag.is-late .zflag__f { fill: none; stroke: var(--def); stroke-width: 2; stroke-dasharray: 4 3; }
+.zres.is-flash { animation: zflash .9s ease-out; } @keyframes zflash { 30% { opacity: .35; } }
+.zreal { cursor: pointer; }
+html.rm .zline, html.rm .zspark, html.rm .zres.is-flash, html.rm .zpc.is-edr .zpc__b { animation: none; }
+@media (prefers-reduced-motion: reduce) { .zline, .zspark, .zres.is-flash, .zpc.is-edr .zpc__b { animation: none; } }
+@media (max-width: 759px) { .step.step--lab > .scene-host.zd-host { aspect-ratio: 720 / 1180; } }
+/* Password Sen dene (V3_7 § 3): üç aşama, kırma paneli, tablo; telefonda kartlar (sahne kendi oranında). */
+.pw-st__b { fill: var(--s-fill2); stroke: var(--s-line); stroke-width: 2; } .pw-st.is-on .pw-st__b { stroke: var(--atk); stroke-width: 4; fill: var(--atk-bg); }
+.pw-arrow { fill: none; stroke: var(--s-mute); stroke-width: 3; }
+.pw-bar { fill: var(--s-fill2); stroke: var(--s-line); } .pw-bar__v { fill: var(--atk); }
+.pw-hr { stroke: var(--s-line); stroke-width: 2; }
+.pw-row__b { fill: transparent; } .pw-row.is-plain .pw-row__b { fill: var(--atk-bg); } .pw-row.is-flash .pw-row__b { fill: var(--con-bg); }
+.pw-brk { fill: none; stroke: var(--atk); stroke-width: 3; }
+@media (max-width: 759px) { .step.step--lab > .scene-host.pw-host { aspect-ratio: 720 / 1560; } }
