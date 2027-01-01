@@ -1,0 +1,37 @@
+<title>Siber Saldırı Simülatörü</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--CSS-->
+<div id="app" class="app">
+  <header class="topbar">
+    <button class="topbar__where" id="tb-where" type="button" aria-label="Konu haritasını aç (Esc)">
+      <span class="topbar__part mono" id="tb-part">10</span>
+      <span class="topbar__title" id="tb-title">Siber Saldırılar ve Saldırı Teknikleri</span>
+    </button>
+    <ol class="topbar__dots" id="tb-dots" aria-label="Konu içi adımlar" hidden></ol>
+    <button class="iconbtn" id="btn-settings" type="button" aria-label="Ayarlar" aria-expanded="false" aria-controls="settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </header>
+  <main class="stagewrap" id="stagewrap" data-mode="text">
+    <section class="stage" id="stage" aria-live="polite"><!--SKELETON--></section>
+    <aside class="panel" id="panel" aria-label="Görev paneli" hidden></aside>
+  </main>
+  <footer class="bottombar">
+    <button class="iconbtn" id="btn-prev" type="button" aria-label="Geri (←)">◀</button>
+    <button class="iconbtn iconbtn--next" id="btn-next" type="button" aria-label="İleri (→)">▶</button>
+    <button class="iconbtn iconbtn--text" id="btn-pause" type="button" aria-pressed="false" aria-label="Duraklat (P)"><i aria-hidden="true">❚❚</i><span>Duraklat</span></button>
+    <button class="iconbtn iconbtn--text" id="btn-slow" type="button" aria-pressed="false" aria-label="Yavaş oynat (S)">0,5×</button>
+    <button class="iconbtn iconbtn--text" id="btn-mag" type="button" aria-label="Son paketi incele" hidden><i aria-hidden="true">🔍</i><span>Son paket</span></button>
+    <div class="beatline" id="beatline" role="group" aria-label="Beat çizgisi" hidden></div>
+    <span class="bottombar__pos mono" id="bb-pos"></span>
+    <button class="iconbtn iconbtn--text" id="btn-notes" type="button" aria-pressed="false" aria-label="Konuşmacı notları (N)"><i class="only-phone" aria-hidden="true">N</i><span>Notlar</span></button>
+  </footer>
+  <div class="notes" id="notes" aria-label="Konuşmacı notu" hidden></div>
+</div>
+<div class="overlay" id="overview" hidden></div>
+<div class="popover" id="settings" role="dialog" aria-label="Ayarlar" hidden></div>
+<div class="termpop" id="termpop" role="tooltip" hidden></div>
+<!--VENDOR-->
+<!--APP-->

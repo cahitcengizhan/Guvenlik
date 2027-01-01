@@ -1,0 +1,140 @@
+/* Masaüstü ve projeksiyon: sayfa kaymaz, sahne kalan alana 16:9 sığar. */
+.app {
+  height: 100%;
+  display: grid;
+  /* minmax(0, 1fr): uzun başlık ya da bar içeriği sütunu ekrandan geniş yapamaz. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--bar-top) minmax(0, 1fr) var(--bar-bot);
+}
+.topbar, .bottombar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface);
+  border: 0 solid var(--line);
+}
+.topbar { border-bottom-width: 1px; }
+.bottombar { border-top-width: 1px; }
+
+.topbar__where {
+  display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1;
+  border: 0; background: none; padding: 6px 4px; cursor: pointer; text-align: left; border-radius: 6px;
+}
+.topbar__where:hover .topbar__title { text-decoration: underline; text-underline-offset: 3px; }
+.topbar__part { font-weight: 600; font-size: 15px; color: var(--part); }
+.topbar__title { font: 600 16px/1.15 var(--f-head); overflow-wrap: break-word; }
+
+.topbar__dots { display: flex; gap: 2px; }
+.topbar__dots button { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 10px 6px; cursor: pointer; border-radius: 6px; }
+.topbar__dots .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); background: transparent; }
+.topbar__dots .is-past .dot { background: var(--line); }
+.topbar__dots .is-now .dot { background: var(--part); border-color: var(--part); }
+.topbar__dots .dot__label { display: none; font-size: 13px; font-weight: 600; color: var(--part); }
+.topbar__dots .is-now .dot__label { display: inline; }
+
+.stagewrap {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+}
+/* Genişliği chrome.js'teki fit() px olarak verir; buradaki değer yalnızca ilk çizim içindir. */
+.stage {
+  position: relative;
+  flex: none;
+  /* JS gelmeden (açılış iskeleti, V3_4 § 2.4) fit()'in vereceği genişlik ve --su aynısıyla hesaplanır: zıplama olmaz. */
+  --sw: min(100vw - 32px, (100dvh - var(--bar-top) - var(--bar-bot) - 24px) * 16 / 9);
+  --su: calc(var(--sw) * .005625);
+  width: var(--sw);
+  /* Esnek öğede min-width:auto, en-boy oranından aktarılan boyutla verilen genişliği ezebiliyor. */
+  min-width: 0;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+/* Sen dene: sahne solda %64, görev paneli sağda %36. */
+.panel {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.bottombar__pos { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.beatline {
+  flex: 1; min-width: 60px; height: 44px; display: flex; align-items: center; gap: 4px;
+  position: relative;
+}
+.beatline::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--part) calc(var(--fill, 0) * 100%), var(--line) 0);
+}
+.beatline .notch {
+  position: relative; flex: 1; height: 44px; border: 0; background: none; cursor: pointer; padding: 0;
+}
+.beatline .notch::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: 12px; height: 12px; margin: -6px -6px 0 0;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--line);
+}
+.beatline .notch.is-played::after { background: var(--part); border-color: var(--part); }
+.beatline[hidden] + .bottombar__pos { margin-left: auto; }
+
+/* Konuşmacı notu: alttan %30, yansıtılan ekranda da görünür. */
+.notes {
+  position: fixed; left: 0; right: 0; bottom: calc(var(--bar-bot) + env(safe-area-inset-bottom, 0px)); height: 30vh; z-index: 20;
+  padding: 14px max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
+  background: var(--surface-2); border-top: 2px solid var(--part); overflow: auto;
+  display: grid; gap: 8px; align-content: start;
+}
+.notes__meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); }
+.notes__meta b { color: var(--fg); }
+.notes__speaker { font-weight: 700; color: var(--part); }
+.notes__meta .is-over, .notes__meta .is-over b { color: var(--warn); font-weight: 700; }
+.notes__hand { font-weight: 600; color: var(--warn); }
+.notes__text { font-size: clamp(16px, 1.4vw + 4px, 26px); max-width: 80ch; line-height: 1.45; }
+
+/* Telefon: sahne üstte, panel altta, sayfa dikey kayar; alt bar ekranın altına sabit. */
+@media (max-width: 759px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 100%; grid-template-rows: var(--bar-top) auto; padding-bottom: calc(var(--bar-bot) + env(safe-area-inset-bottom, 0px)); }
+  .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; }
+  .topbar__dots .is-now .dot__label { display: none; }
+  /* Başlık kelime ortasından bölünmesin: noktalar daralır, başlık 14 px. */
+  .topbar__where { gap: 6px; padding-inline: 2px; }
+  .topbar__title { font-size: 14px; }
+  .topbar__dots { gap: 0; }
+  .topbar__dots button { padding: 10px 3px; }
+  .stagewrap { display: block; padding-block: 12px; }
+  .stage { width: 100%; --sw: calc(100vw - 32px); }
+  .stagewrap[data-mode="text"] .stage, .stagewrap[data-mode="card"] .stage { aspect-ratio: auto; min-height: 60vh; }
+  .panel { margin-top: 12px; max-height: none; overflow: visible; }
+  .bottombar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; gap: 6px;
+    height: calc(var(--bar-bot) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .bottombar__pos { display: none; }
+  .notes { height: 45vh; }
+}
+
+/* Telefon: HTML sahneli Sen dene (gelen kutusu) 16:9'a sığmaz; sahne içerik kadar uzar. */
+@media (max-width: 759px) {
+  .stagewrap[data-layout="html"] .stage { aspect-ratio: auto; min-height: 420px; }
+  .stagewrap[data-layout="html"] .step { position: relative; }
+  .stagewrap[data-layout="html"] .step.step--stage > .scene-host { position: relative; }
+  .mailapp { --u: 5px; padding: 44px 8px 8px; font-size: 14px; }
+  .mail { grid-template-columns: 1fr; }
+}
